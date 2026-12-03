@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Concepts Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a streaming service for one studio's films — bold, cinematic, confident.
+   IDEA: the Netflix browse screen: a featured billboard, then rows of titles by genre.
+   PICTURE: generated title-card "posters" per film, lit with category colour and a projector sweep.
+   COLOUR and TYPE: near-black ground, Lumora cyan #00D4E8 as the one accent, each category a hue; Bebas Neue titles + Inter.
+   LAYOUT: sticky nav, full-bleed billboard, horizontal snap rows, detail modal, services and contact footer. */
+:root{color-scheme:dark;--bg:#08090b;--bg2:#121419;--ink:#f3f5f7;--mut:#9aa3ad;--cy:#00D4E8;--line:#262a31}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.disp{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;font-weight:400}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(4vw,16px);background:linear-gradient(#08090bf2,#08090bcc);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff10}
+.logo{font-size:28px;line-height:1;color:var(--cy);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--ink)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;color:var(--mut);font-size:14px;padding:8px 10px;border-radius:6px;transition:color .2s}
+.links a:hover,.links a.on{color:var(--ink)}
+.srch{position:relative;flex:none}
+.srch input{width:170px;height:38px;border-radius:19px;border:1px solid var(--line);background:#14171c;color:var(--ink);padding:0 14px 0 36px;font-size:15px;transition:width .3s,border-color .2s}
+.srch input:focus{width:220px;border-color:var(--cy);outline:none}
+.srch svg{position:absolute;left:12px;top:11px}
+.hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;padding:0 max(4vw,16px) 56px;overflow:hidden;isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-2;transition:opacity .45s ease}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08090bf5 0%,#08090b99 45%,transparent 75%),linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+.beam{position:absolute;right:-10%;top:-20%;width:70%;height:140%;z-index:-1;background:conic-gradient(from 200deg at 100% 30%,transparent 0deg,#ffffff14 12deg,transparent 28deg);animation:sweep 9s ease-in-out infinite alternate}
+@keyframes sweep{to{transform:rotate(-8deg) translateX(-6%)}}
+.hbig{position:absolute;right:max(4vw,16px);bottom:70px;font-size:clamp(90px,17vw,240px);line-height:.85;color:#ffffff10;text-align:right;z-index:-1;pointer-events:none;max-width:60%}
+.hin{max-width:620px;animation:rise .5s ease both}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cy);font-weight:600;margin-bottom:10px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.hero h1{font-size:clamp(46px,8vw,92px);line-height:.95;margin:0 0 14px;text-wrap:balance}
+.hero p{color:#c8ced5;margin:0 0 22px;max-width:52ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:6px;border:0;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s}
+.b:active{transform:scale(.97)}
+.bp{background:var(--ink);color:#000}.bp:hover{background:#d8dde2}
+.bs{background:#ffffff26;color:var(--ink)}.bs:hover{background:#ffffff3a}
+.dots{position:absolute;right:max(4vw,16px);bottom:24px;display:flex;gap:6px}
+.dots button{width:26px;height:4px;border:0;border-radius:2px;background:#ffffff40;cursor:pointer;padding:0}
+.dots button.on{background:var(--cy)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.stats{display:flex;gap:28px;flex-wrap:wrap;padding:6px max(4vw,16px) 18px;color:var(--mut);font-size:14px}
+.stats b{display:block;font-family:"Bebas Neue",sans-serif;font-size:34px;font-weight:400;color:var(--ink);line-height:1}
+.row{padding:18px 0 8px}
+.rh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 max(4vw,16px);margin-bottom:10px}
+.rh h2{font-size:clamp(26px,3.4vw,34px);margin:0;line-height:1}
+.rh p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.arr{display:flex;gap:6px;flex:none}
+.arr button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#14171c;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.arr button:hover{border-color:var(--cy);background:#1a1e24}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px max(4vw,16px) 26px;scrollbar-width:none;scroll-padding-inline:max(4vw,16px)}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(220px,24vw,300px);scroll-snap-align:start;aspect-ratio:16/9;border-radius:8px;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;background:#111;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-origin:center}
+.card:hover,.card:focus-visible{transform:scale(1.07);z-index:2;box-shadow:0 18px 40px #000a,0 0 0 1px var(--hc)}
+.art{position:absolute;inset:0;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s;filter:saturate(1.05)}
+.card:hover .art img{transform:scale(1.08)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d 0%,#0006 38%,transparent 65%),linear-gradient(135deg,hsl(var(--h) 80% 50% / .28),transparent 55%)}
+.hbg img{position:absolute;right:0;top:0;width:min(1100px,85%);height:100%;object-fit:cover;opacity:.85}
+.art::before{content:"";position:absolute;inset:-40%;z-index:1;background:conic-gradient(from 0deg at 50% 50%,transparent,#ffffff12,transparent 40%);animation:spin 14s linear infinite;opacity:0;transition:opacity .4s}
+.card:hover .art::before{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ttl{position:absolute;z-index:2;left:14px;right:14px;bottom:12px;font-family:"Bebas Neue",sans-serif;font-size:clamp(24px,2.4vw,32px);line-height:.95;text-shadow:0 2px 14px #0008}
+.ttl small{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;color:#ffffffcc;margin-bottom:4px;text-shadow:none}
+.mark{position:absolute;z-index:2;top:10px;left:12px;font-family:"Bebas Neue",sans-serif;font-size:15px;color:var(--cy);letter-spacing:.06em}
+.play{position:absolute;z-index:2;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:.3s}
+.card:hover .play,.card:focus-visible .play{opacity:1;transform:none}
+.num{display:none}
+.empty{padding:30px max(4vw,16px);color:var(--mut)}
+section.band{padding:clamp(36px,5vw,64px) max(4vw,16px);border-top:1px solid #ffffff0d}
+.band h2{font-size:clamp(34px,4.5vw,48px);margin:0 0 6px;line-height:1}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 26px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sv{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:22px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.sv:hover{border-color:var(--cy);transform:translateY(-3px)}
+.sv h3{margin:0 0 6px;font-size:18px}
+.sv p{margin:0;color:var(--mut);font-size:15px}
+.sv .ic{font-family:"Bebas Neue",sans-serif;font-size:56px;line-height:1;color:var(--cy);opacity:.9;margin-bottom:8px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.ci{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;display:block;transition:border-color .2s}
+.ci:hover{border-color:var(--cy)}
+.ci span{display:block;color:var(--mut);font-size:13px}
+.ci strong{font-weight:500;overflow-wrap:anywhere}
+footer{padding:28px max(4vw,16px) 40px;color:var(--mut);font-size:13px;border-top:1px solid #ffffff0d}
+.ov{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.open{opacity:1;pointer-events:auto}
+.md{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border-radius:12px;border:1px solid var(--line);transform:translateY(30px) scale(.96);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ov.open .md{transform:none}
+.mart{position:relative;aspect-ratio:16/8;overflow:hidden;border-radius:12px 12px 0 0}
+.mart .ttl{font-size:clamp(40px,7vw,68px);left:24px;bottom:22px}
+.mb{padding:22px 24px 26px}
+.mb .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:13px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--mut)}
+.pill.c{border-color:var(--cy);color:var(--cy)}
+.mb p{color:#c8ced5;margin:0 0 18px}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#000a;cursor:pointer;z-index:3;font-size:20px}
+.more h4{margin:22px 0 10px;font-size:14px;color:var(--mut);font-weight:500}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mini .card{flex:none;width:100%}
+.mini .card .ttl{font-size:20px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:700px){.card{flex-basis:78vw}.hbg img{width:100%}.track{gap:10px}.srch input{width:44px;padding-right:0}.srch input:focus{width:160px;padding-right:14px}.links{display:none}.hbig{display:none}.arr{display:none}.hero{min-height:72vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo disp" href="#top">LUMORA <span>CONCEPTS</span></a>
+  <div class="links" id="links"></div>
+  <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9aa3ad" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search films" aria-label="Search films"></label>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hbg" id="hbg"></div>
+  <div class="beam"></div>
+  <div class="hbig disp" id="hbig">LUMORA</div>
+  <div class="hin" id="hin"></div>
+  <div class="dots" id="dots"></div>
+</header>
+
+<div class="stats reveal">
+  <div><b id="sf">40</b>Brand films</div>
+  <div><b>7</b>Industries</div>
+  <div><b>Film · Events · Social</b>One studio, start to finish</div>
+</div>
+
+<main id="rows"></main>
+
+<section class="band reveal" id="services">
+  <h2 class="disp">What we do</h2>
+  <p class="lead">A one-stop creative agency combining event production, professional filming, 3D visualisation, motion graphics and digital content strategy under one roof.</p>
+  <div class="svc">
+    <div class="sv"><div class="ic">01</div><h3>Lumora Productions</h3><p>From social media videos to full ad campaigns, taken from concept to final delivery for every screen and format.</p></div>
+    <div class="sv"><div class="ic">02</div><h3>Lumora Experience</h3><p>3D, AR/VR, anamorphic and holographic content with expert event management, to plan, run and cover your events start to finish.</p></div>
+    <div class="sv"><div class="ic">03</div><h3>Photography</h3><p>Automotive, fashion, jewellery, food and real estate shoots with planned lighting, sets and drone coverage.</p></div>
+    <div class="sv"><div class="ic">04</div><h3>Social and design</h3><p>Content strategy, social media management, branding, cover art, thumbnails and UI/UX design.</p></div>
+  </div>
+</section>
+
+<section class="band reveal" id="contact">
+  <h2 class="disp">Let's make something</h2>
+  <p class="lead">Freelance and project-based work across the UAE. Send a brief and we'll come back with ideas.</p>
+  <div class="ct">
+    <a class="ci" href="https://wa.me/971589323367"><span>WhatsApp / call</span><strong>+971 58 932 3367</strong></a>
+    <a class="ci" href="mailto:contact.lumoraconcepts@gmail.com"><span>Email</span><strong>contact.lumoraconcepts@gmail.com</strong></a>
+    <a class="ci" href="https://www.instagram.com/lumora.concepts/"><span>Instagram</span><strong>@lumora.concepts</strong></a>
+    <a class="ci" href="https://lumoraconcepts.wixsite.com/studio"><span>Website</span><strong>lumoraconcepts.wixsite.com/studio</strong></a>
+  </div>
+</section>
+<footer>© Lumora Concepts, Dubai. Films open on YouTube.</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Film details">
+  <div class="md" id="md"></div>
+</div>
+
+<script>
+{
+const CATS=[
+ {id:"featured",name:"Featured work",hue:188,desc:"Start here: the studio's strongest films."},
+ {id:"ads",name:"Commercials",hue:200,desc:"Full TV and digital commercials, scripted, shot and finished end to end."},
+ {id:"reels",name:"Trending reels",hue:300,desc:"Short-form Instagram reels built for the scroll: clinics, events and launches."},
+ {id:"experience",name:"Lumora Experience",hue:270,desc:"Anamorphic, 3D and immersive content, plus trailer and streaming work."},
+ {id:"auto",name:"Automobiles",hue:8,desc:"Dynamic motion and detail shots capturing speed and style."},
+ {id:"fashion",name:"Fashion and lifestyle",hue:322,desc:"Styled shoots with planned lighting and sets to match brand looks and seasons."},
+ {id:"jewel",name:"Jewellery",hue:42,desc:"Close-up shots with clean lighting that show the fine detail and craftsmanship."},
+ {id:"fnb",name:"Food and beverage",hue:24,desc:"Crisp, eye-catching films that make the food look fresh and tempting."},
+ {id:"re",name:"Real estate",hue:150,desc:"Wide-angle and drone views that showcase space and structure."}
+];
+const F=[
+ ["ads","Kia Seltos","lDTkC1TOQM4","Automotive ad"],
+ ["ads","PureHealth by Pura","hDSuJDmOrQI","Healthcare ad"],
+ ["ads","New Balance","KEq_yanJkn4","Sportswear ad"],
+ ["reels","Tech Council at Meta","nOwcs_hjQio","Event reel"],
+ ["reels","Dr Dina × Hydrafacial","d4OTEkkIUDU","Clinic reel"],
+ ["reels","Dr Dina × XERF","eC2PpA15yfI","Clinic reel"],
+ ["experience","Anamorphic Showreel","oI8_C9zWVC0","Showreel"],
+ ["experience","Amazon Prime Video","xYhpMoQuU8M","Streaming"],
+ ["experience","Citadel: Honey Bunny","bEGne8P2yik","Trailer"],
+ ["auto","Volkswagen MENA","3xULqaYywK4","Automotive"],
+ ["auto","Hyundai","U4YtHBP8fWg","Automotive"],
+ ["auto","Exceed","W6yDoyw2590","Automotive"],
+ ["auto","Automobile Reel","lSguLIT61uA","Reel"],
+ ["fashion","Huda Beauty","V6zjAl1dPkM","Beauty"],
+ ["fashion","SAB Bank","g4oTuUvrVEk","Brand film"],
+ ["fashion","Aeromexico","Hqn3shD992I","Travel"],
+ ["fashion","UAE Innovates","wU2RNeqrxlQ","Government"],
+ ["fashion","Arvind Menswear","5HSuaS1R7yw","Fashion"],
+ ["fashion","Arvind Menswear II","hBRCpBWBNOo","Fashion"],
+ ["fashion","Zade","qUJNFu4P7U4","Fashion"],
+ ["fashion","Zade II","G6iBweKVHcQ","Fashion"],
+ ["fashion","Ore Ofe","b-z2mH_4hEg","Fashion"],
+ ["fashion","Ore Ofe II","fFp0fBDrEFc","Fashion"],
+ ["jewel","Sussanne Khan × Pure Facets","5_tuI1msdLU","Jewellery film"],
+ ["jewel","Farah Khan","Cbap-gYNMG8","Jewellery"],
+ ["jewel","A.S. Motiwal","IBahuh4aXlA","Jewellery"],
+ ["jewel","A.S. Motiwal II","VzDgKI_GDw8","Jewellery"],
+ ["fnb","Forever Rose","Q_Ak4maHOkw","Gifting"],
+ ["fnb","Forever Rose Valentine","fIZvu5U-nb0","Campaign"],
+ ["fnb","Takashi","IxWCRkLgyok","Restaurant"],
+ ["fnb","SUR","j3SVUEbu3Gk","Restaurant"],
+ ["fnb","Armela","c7iBVPpuFpY","F&B"],
+ ["fnb","Wagh Tea","s4PTGoTIh6M","Beverage"],
+ ["fnb","Kaira","yd6IvLq7LX0","F&B"],
+ ["fnb","FRL","fv1Jna_OCX4","F&B"],
+ ["re","Jumeirah Islands","fzQENb9gl1I","Property"],
+ ["re","Uptown Social","H-5UEKdMcgs","Property"],
+ ["re","Living Liquids","I93dfWwVqJI","Property"],
+ ["re","Eze Factory","99-adOM1GDs","Industrial"],
+ ["re","Lighting the Future","f8bL2nCAWDw","Brand film"]
+].map((f,i)=>({cat:f[0],t:f[1],id:f[2],k:f[3],i}));
+const FEAT=["lDTkC1TOQM4","hDSuJDmOrQI","KEq_yanJkn4","3xULqaYywK4","V6zjAl1dPkM","xYhpMoQuU8M","5_tuI1msdLU","oI8_C9zWVC0","U4YtHBP8fWg","fzQENb9gl1I","Q_Ak4maHOkw"];
+const HERO=["lDTkC1TOQM4","hDSuJDmOrQI","V6zjAl1dPkM","KEq_yanJkn4","5_tuI1msdLU"];
+const cat=id=>CATS.find(c=>c.id===id);
+const byId=id=>F.find(f=>f.id===id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yt=id=>"https://www.youtube.com/watch?v="+id;
+const art=(f,big)=>{const h=cat(f.cat).hue;return `<div class="art" style="--h:${h};background:hsl(${h} 40% 10%)"><img src="${big?"h":"s"}-${f.id}.jpg" alt="" loading="${big?"eager":"lazy"}" decoding="async"></div>`};
+const card=f=>`<button class="card" data-id="${f.id}" style="--hc:hsl(${cat(f.cat).hue} 80% 60%)" aria-label="${esc(f.t)} details">${art(f)}<div class="mark">L</div><div class="num">${String(f.i+1).padStart(2,"0")}</div><div class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#000"/></svg></div><div class="ttl"><small>${esc(f.k.toUpperCase())}</small>${esc(f.t)}</div></button>`;
+
+const rows=document.getElementById("rows"),links=document.getElementById("links");
+links.innerHTML=CATS.map(c=>`<a href="#r-${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#services">Services</a><a href="#contact">Contact</a>`;
+function render(q){
+ q=(q||"").trim().toLowerCase();
+ const html=CATS.map(c=>{
+  let list=c.id==="featured"?FEAT.map(byId):F.filter(f=>f.cat===c.id);
+  if(q)list=list.filter(f=>(f.t+" "+f.k+" "+c.name).toLowerCase().includes(q));
+  if(!list.length)return"";
+  return `<section class="row reveal" id="r-${c.id}"><div class="rh"><div><h2 class="disp">${esc(c.name)}</h2><p>${esc(c.desc)} · ${list.length} film${list.length>1?"s":""}</p></div><div class="arr"><button data-dir="-1" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button><button data-dir="1" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="track">${list.map(card).join("")}</div></section>`}).join("");
+ rows.innerHTML=html||`<p class="empty">No films match "${esc(q)}". Try a brand or an industry, like jewellery.</p>`;
+ observe();
+}
+let io;
+function observe(){
+ if(!("IntersectionObserver" in window)){document.querySelectorAll(".reveal").forEach(e=>e.classList.add("in"));return}
+ io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll(".reveal:not(.in)").forEach(e=>io.observe(e));
+}
+render("");document.getElementById("sf").textContent=F.length;
+document.getElementById("q").addEventListener("input",e=>render(e.target.value));
+
+rows.addEventListener("click",e=>{
+ const ab=e.target.closest(".arr button");
+ if(ab){const t=ab.closest(".row").querySelector(".track");t.scrollBy({left:t.clientWidth*.85*+ab.dataset.dir,behavior:"smooth"});return}
+ const c=e.target.closest(".card");if(c)openModal(c.dataset.id);
+});
+
+const ov=document.getElementById("ov"),md=document.getElementById("md");let lastFocus=null;
+function openModal(id){
+ const f=byId(id),c=cat(f.cat);lastFocus=document.activeElement;
+ const more=F.filter(x=>x.cat===f.cat&&x.id!==id).slice(0,6);
+ md.innerHTML=`<div class="mart">${art(f,1)}<button class="x" id="x" aria-label="Close">×</button><div class="ttl disp"><small>${esc(f.k.toUpperCase())}</small>${esc(f.t)}</div></div><div class="mb"><div class="meta"><span class="pill c">${esc(c.name)}</span><span class="pill">${esc(f.k)}</span><span class="pill">Lumora Concepts</span></div><p>${esc(f.t)} × Lumora Concepts. ${esc(c.desc)}</p><div class="btns"><a class="b bp" href="${yt(f.id)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#000"/></svg>Watch on YouTube</a><a class="b bs" href="#contact" id="mc">Work with us</a></div>${more.length?`<div class="more"><h4>More in ${esc(c.name)}</h4><div class="mini">${more.map(card).join("")}</div></div>`:""}</div>`;
+ ov.classList.add("open");document.body.style.overflow="hidden";
+ setTimeout(()=>document.getElementById("x").focus(),50);
+}
+function closeModal(){ov.classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+ov.addEventListener("click",e=>{
+ if(e.target===ov||e.target.closest("#x")){closeModal();return}
+ if(e.target.closest("#mc")){closeModal();return}
+ const c=e.target.closest(".card");if(c)openModal(c.dataset.id);
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&ov.classList.contains("open"))closeModal();
+ if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!ov.classList.contains("open")){
+  const t=document.activeElement&&document.activeElement.closest(".track");
+  if(t){const cs=[...t.children],i=cs.indexOf(document.activeElement.closest(".card"));const n=cs[i+(e.key==="ArrowRight"?1:-1)];if(n){n.focus();n.scrollIntoView({behavior:"smooth",inline:"nearest",block:"nearest"});e.preventDefault()}}
+ }
+});
+
+const hbg=document.getElementById("hbg"),hin=document.getElementById("hin"),dots=document.getElementById("dots"),hbig=document.getElementById("hbig");
+dots.innerHTML=HERO.map((_,i)=>`<button aria-label="Featured film ${i+1}"></button>`).join("");
+let hi=0,timer;
+function hero(i){
+ hi=(i+HERO.length)%HERO.length;const f=byId(HERO[hi]),c=cat(f.cat),h=c.hue;
+ hbg.style.opacity=0;
+ setTimeout(()=>{hbg.style.background=`radial-gradient(70% 90% at 70% 40%,hsl(${h} 80% 40% / .45),transparent 70%),#08090b`;hbg.innerHTML=`<img src="h-${f.id}.jpg" alt="">`;hbg.style.opacity=1},200);
+ hbig.textContent=c.name.split(" ")[0].toUpperCase();
+ hin.style.animation="none";void hin.offsetWidth;hin.style.animation="";
+ hin.innerHTML=`<div class="tag"><i></i>${esc(c.name)} · ${esc(f.k)}</div><h1 class="disp">${esc(f.t)}</h1><p>Lumora Concepts is a Dubai creative production studio: brand films, event content and immersive experiences, from concept to final cut.</p><div class="btns"><a class="b bp" href="${yt(f.id)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#000"/></svg>Play</a><button class="b bs" id="hinfo">More info</button></div>`;
+ document.getElementById("hinfo").onclick=()=>openModal(f.id);
+ [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===hi));
+}
+function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>hero(hi+1),3000)}
+dots.addEventListener("click",e=>{const i=[...dots.children].indexOf(e.target);if(i>-1){hero(i);auto()}});
+HERO.forEach(id=>{const i=new Image();i.src="h-"+id+".jpg"});hero(0);auto();
+
+const secs=()=>[...document.querySelectorAll("#rows .row,#services,#contact")];
+window.addEventListener("scroll",()=>{let cur="";for(const s of secs())if(s.getBoundingClientRect().top<120)cur=s.id;
+ links.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
+observe();
+}
+</script>
+</body>
+</html>
