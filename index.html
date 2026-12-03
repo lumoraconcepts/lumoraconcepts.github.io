@@ -112,7 +112,14 @@ footer{padding:28px max(4vw,16px) 40px;color:var(--mut);font-size:13px;border-to
 .mini .card .ttl{font-size:20px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:700px){.card{flex-basis:78vw}.hbg img{width:100%}.track{gap:10px}.srch input{width:44px;padding-right:0}.srch input:focus{width:160px;padding-right:14px}.links{display:none}.hbig{display:none}.arr{display:none}.hero{min-height:72vh}}
+.menu{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#14171c;place-items:center;cursor:pointer}
+.drop{position:absolute;left:0;right:0;top:100%;background:#0b0d10f7;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px max(4vw,16px) 16px;display:grid;gap:2px;animation:dd .25s ease}
+.drop[hidden]{display:none}
+.drop a{display:block;padding:13px 4px;font-size:17px;text-decoration:none;color:var(--ink);border-bottom:1px solid #ffffff0d}
+.drop a:last-child{border-bottom:0}
+.drop a.on{color:var(--cy)}
+@keyframes dd{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:700px){.menu{display:grid}nav{gap:10px}.logo{flex:1;font-size:24px;overflow:hidden;text-overflow:clip}.srch input:not(:focus)::placeholder{color:transparent}.srch input:not(:focus){padding-left:0;text-indent:-999px}.card{flex-basis:78vw}.hbg img{width:100%}.track{gap:10px}.srch input{width:44px;padding-right:0}.srch input:focus{width:160px;padding-right:14px}.links{display:none}.hbig{display:none}.arr{display:none}.hero{min-height:72vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -121,6 +128,8 @@ footer{padding:28px max(4vw,16px) 40px;color:var(--mut);font-size:13px;border-to
   <a class="logo disp" href="#top">LUMORA <span>CONCEPTS</span></a>
   <div class="links" id="links"></div>
   <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9aa3ad" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search films" aria-label="Search films"></label>
+  <button class="menu" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="drop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path id="mi" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="drop" id="drop" hidden></div>
 </nav>
 
 <header class="hero" id="top">
@@ -232,6 +241,9 @@ const card=f=>`<button class="card" data-id="${f.id}" style="--hc:hsl(${cat(f.ca
 
 const rows=document.getElementById("rows"),links=document.getElementById("links");
 links.innerHTML=CATS.map(c=>`<a href="#r-${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#services">Services</a><a href="#contact">Contact</a>`;
+const drop=document.getElementById("drop"),mbtn=document.getElementById("mbtn"),mi=document.getElementById("mi");drop.innerHTML=links.innerHTML;
+function setMenu(o){drop.hidden=!o;mbtn.setAttribute("aria-expanded",o);mbtn.setAttribute("aria-label",o?"Close menu":"Open menu");mi.setAttribute("d",o?"M6 6l12 12M18 6L6 18":"M4 7h16M4 12h16M4 17h16")}
+mbtn.addEventListener("click",()=>setMenu(drop.hidden));drop.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});document.addEventListener("click",e=>{if(!drop.hidden&&!e.target.closest("nav"))setMenu(false)});
 function render(q){
  q=(q||"").trim().toLowerCase();
  const html=CATS.map(c=>{
@@ -273,6 +285,7 @@ ov.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&ov.classList.contains("open"))closeModal();
+ if(e.key==="Escape"&&!drop.hidden)setMenu(false);
  if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!ov.classList.contains("open")){
   const t=document.activeElement&&document.activeElement.closest(".track");
   if(t){const cs=[...t.children],i=cs.indexOf(document.activeElement.closest(".card"));const n=cs[i+(e.key==="ArrowRight"?1:-1)];if(n){n.focus();n.scrollIntoView({behavior:"smooth",inline:"nearest",block:"nearest"});e.preventDefault()}}
@@ -298,7 +311,7 @@ HERO.forEach(id=>{const i=new Image();i.src="h-"+id+".jpg"});hero(0);auto();
 
 const secs=()=>[...document.querySelectorAll("#rows .row,#services,#contact")];
 window.addEventListener("scroll",()=>{let cur="";for(const s of secs())if(s.getBoundingClientRect().top<120)cur=s.id;
- links.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
+ [...links.querySelectorAll("a"),...drop.querySelectorAll("a")].forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
 observe();
 }
 </script>
